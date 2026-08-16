@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "un1203_leak_local_card",
+      "query": "UN1203 泄漏怎么处理",
+      "expected": {
+        "event_type": "spill",
+        "query_type": "ai_card",
+        "un_number": "1203",
+        "un_number_source": "explicit_un",
+        "source": "local_disposal_cards",
+        "answer_contains": ["消除所有点火源", "警戒区"],
+        "context_contains": ["UN编号: 1203", "泄漏处置"]
+      }
+    },
+    {
+      "id": "un1203_fire_local_card",
+      "query": "UN1203 集装箱着火怎么办",
+      "expected": {
+        "event_type": "fire",
+        "query_type": "ai_card",
+        "un_number": "1203",
+        "un_number_source": "explicit_un",
+        "source": "local_disposal_cards",
+        "answer_contains": ["火灾应急措施", "空气呼吸器"],
+        "context_contains": ["UN编号: 1203", "火灾处置"]
+      }
+    },
+    {
+      "id": "bare_number_transform_known_un",
+      "query": "1203 泄漏怎么处理",
+      "expected": {
+        "event_type": "spill",
+        "query_type": "ai_card",
+        "un_number": "1203",
+        "un_number_source": "bare_number_transform",
+        "normalized_query": "UN1203 泄漏怎么处理",
+        "source": "local_disposal_cards",
+        "answer_contains": ["消除所有点火源"]
+      }
+    },
+    {
+      "id": "spoken_digits_transform_known_un",
+      "query": "一二零三 泄漏怎么处理",
+      "expected": {
+        "event_type": "spill",
+        "query_type": "ai_card",
+        "un_number": "1203",
+        "un_number_source": "bare_number_transform",
+        "normalized_query": "UN1203 一二零三 泄漏怎么处理",
+        "source": "local_disposal_cards",
+        "answer_contains": ["消除所有点火源"]
+      }
+    },
+    {
+      "id": "unknown_number_not_un",
+      "query": "9999 泄漏怎么处理",
+      "expected": {
+        "event_type": "spill",
+        "query_type": "leakage",
+        "un_number": "",
+        "un_number_source": "",
+        "no_local_source": true
+      }
+    },
+    {
+      "id": "empty_knowledge_no_fabrication",
+      "query": "未知品类怎么处置",
+      "expected": {
+        "empty_knowledge": true,
+        "answer_contains": ["应急知识库没有返回明确处置建议", "联系调度"]
+      }
+    },
+    {
+      "id": "llm_fallback_unconfigured",
+      "query": "随便聊一下今天注意什么",
+      "expected": {
+        "matched_node": "llm_fallback",
+        "answer_contains": ["押运Agent模型未配置"]
+      }
+    }
+  ]
+}

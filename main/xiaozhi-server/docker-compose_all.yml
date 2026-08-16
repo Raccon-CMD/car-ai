@@ -1,0 +1,34 @@
+services:
+  xiaozhi-esp32-server:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:server_latest
+    container_name: xiaozhi-esp32-server
+    restart: always
+    ports:
+      - 8000:8000
+      - 8003:8003
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./config.yaml:/opt/xiaozhi-esp32-server/config.yaml
+      - ./app.py:/opt/xiaozhi-esp32-server/app.py
+      - ./core/connection.py:/opt/xiaozhi-esp32-server/core/connection.py
+      - ./core/http_server.py:/opt/xiaozhi-esp32-server/core/http_server.py
+      - ./core/websocket_server.py:/opt/xiaozhi-esp32-server/core/websocket_server.py
+      - ./core/api/agent_speak_handler.py:/opt/xiaozhi-esp32-server/core/api/agent_speak_handler.py
+      - ./core/api/disposal_card_handler.py:/opt/xiaozhi-esp32-server/core/api/disposal_card_handler.py
+      - ./plugins_func/functions/escort_agent.py:/opt/xiaozhi-esp32-server/plugins_func/functions/escort_agent.py
+      - ./agent-base-prompt.txt:/opt/xiaozhi-esp32-server/agent-base-prompt.txt
+      - ./data:/opt/xiaozhi-esp32-server/data
+      - ./models/SenseVoiceSmall/model.pt:/opt/xiaozhi-esp32-server/models/SenseVoiceSmall/model.pt
+  xiaozhi-esp32-server-db:
+    image: mysql:latest
+    container_name: xiaozhi-esp32-server-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_DATABASE=xiaozhi_esp32_server
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+  xiaozhi-esp32-server-redis:
+    image: redis:8.0
+    container_name: xiaozhi-esp32-server-redis

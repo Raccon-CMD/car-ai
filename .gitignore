@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Data
+data/
+tmp/
+uploadfile/
+
+# Cache
+.cache/
+.cache/
+firmware-backups/
+
+# Docker
+mysql/
+
+# Specific
+main/xiaozhi-server/models/
+main/xiaozhi-server/.venv/
+main/escort-agent/.venv/
+main/escort-agent/.uvicorn.pid
+main/manager-web/node_modules/
+main/manager-web/dist/
+xiaozhi-esp32.zip
+*.bin
+*.elf
+target/
+.workbuddy/
+
+# Sensitive
+.env
+*.env
+main/xiaozhi-server/data/.config.yaml
+main/xiaozhi-server/data/.wakeup_words.yaml
+main/escort-agent/data/

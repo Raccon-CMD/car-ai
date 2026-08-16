@@ -1,0 +1,36 @@
+services:
+  xiaozhi-esp32-server:
+    build: .
+    container_name: xiaozhi-esp32-server
+    restart: always
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=Asia/Shanghai
+      - WEBSOCKET_URL=ws://192.168.110.109:8000/xiaozhi/v1/
+    ports:
+      - "8000:8000"
+      - "8003:8003"
+    volumes:
+      - ./config.yaml:/opt/xiaozhi-esp32-server/config.yaml
+      - ./agent-base-prompt.txt:/opt/xiaozhi-esp32-server/agent-base-prompt.txt
+      - ./plugins_func/functions/escort_agent.py:/opt/xiaozhi-esp32-server/plugins_func/functions/escort_agent.py
+      - ./plugins_func/functions/command_center.py:/opt/xiaozhi-esp32-server/plugins_func/functions/command_center.py
+      - ./core/graph:/opt/xiaozhi-esp32-server/core/graph
+      - ./core/wecom:/opt/xiaozhi-esp32-server/core/wecom
+      - ./core/utils/intent.py:/opt/xiaozhi-esp32-server/core/utils/intent.py
+      - ./core/http_server.py:/opt/xiaozhi-esp32-server/core/http_server.py
+      - ./core/connection.py:/opt/xiaozhi-esp32-server/core/connection.py
+      - ./core/call_session.py:/opt/xiaozhi-esp32-server/core/call_session.py
+      - ./core/websocket_server.py:/opt/xiaozhi-esp32-server/core/websocket_server.py
+      - ./core/daily_report.py:/opt/xiaozhi-esp32-server/core/daily_report.py
+      - ./core/utils/gc_manager.py:/opt/xiaozhi-esp32-server/core/utils/gc_manager.py
+      - ./app.py:/opt/xiaozhi-esp32-server/app.py
+      - ./core/api/agent_speak_handler.py:/opt/xiaozhi-esp32-server/core/api/agent_speak_handler.py
+      - ./core/api/disposal_card_handler.py:/opt/xiaozhi-esp32-server/core/api/disposal_card_handler.py
+      - ./core/api/ota_handler.py:/opt/xiaozhi-esp32-server/core/api/ota_handler.py
+      - ./core/providers/asr/fun_local.py:/opt/xiaozhi-esp32-server/core/providers/asr/fun_local.py
+      - ./core/providers/llm/openai/openai.py:/opt/xiaozhi-esp32-server/core/providers/llm/openai/openai.py
+      - ./core/providers/tools/server_plugins/plugin_executor.py:/opt/xiaozhi-esp32-server/core/providers/tools/server_plugins/plugin_executor.py
+      - ./models/SenseVoiceSmall:/opt/xiaozhi-esp32-server/models/SenseVoiceSmall
+      - ./data:/opt/xiaozhi-esp32-server/data

@@ -1,0 +1,45 @@
+应急处置卡测试问题
+基础查询
+问题	预期内容
+"UN1203"	汽油/燃料油的处置卡
+"UN1090"	丙酮的处置卡
+"UN1789"	盐酸的处置卡
+场景类
+问题	预期内容
+"UN1203 泄漏怎么办"	泄漏处置措施
+"UN1789 着火了怎么灭"	火灾扑救措施
+"UN1090 人员中毒怎么急救"	人员急救措施
+模糊提问
+问题	预期内容
+"汽油泄漏怎么处理"	应识别为 UN1203
+"丙酮火灾怎么扑救"	应识别为 UN1090
+"盐酸泄漏怎么处置"	应识别为 UN1789
+边界测试
+问题	预期内容
+"UN9999"	应提示未找到
+"今天天气怎么样"	不调处置卡工具
+"帮我放首歌"	调 play_music，不调处置卡
+建议按顺序测：先测 UN1203、UN1090、UN1789 三个基础查询，确认数据能正常返回，再测场景类和模糊提问。
+
+taskkill /F /IM python.exe /FI "WINDOWTITLE eq *uvicorn*" 2>nul & cd /d D:\AIagent\car-ai\main\escort-agent && .\.venv\Scripts\python.exe -m uvicorn escort_agent.main:app --host 0.0.0.0 --port 8010
+curl -X POST http://localhost:8010/admin/speech -H "Content-Type: application/json" -d "{\"device_id\":\"b4:3a:45:a5:63:d0\",\"text\":\"注意后方来车\",\"priority\":3}"
+
+你的token
+
+https://shoffice.wmtechzone.club:55501/servers/harbour-emergency-card-server-test/apis/disposal_card/search/searchdisposalcardgroup?unNumber=1091&personCode=003
+
+searchalldisposalcard
+
+curl -X POST http://192.168.110.69:8003/agent_speak ^
+  -H "Content-Type: application/json" ^
+  -d "{\"device_id\":\"10:20:ba:6c:d6:f0\",\"text\":\"注意前方拥堵\"}"
+
+  cd D:\AIagent\car-ai\xiaozhi-esp32
+  idf.py build
+  idf.py -p COM4 flash monitor
+
+  "我接到任务了"	任务接收
+"我出发了" / "出车了"	出车
+"我到码头了"	到码头
+"装完箱了"	装箱
+"我出码头了"	出码头
